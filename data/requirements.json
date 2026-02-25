@@ -1,0 +1,164 @@
+{
+  "phases": {
+    "ponedora_0_6s": {
+      "label": "Ponedora huevos marrones — 0 a 6 semanas",
+      "species": "layer",
+      "nutrients": {
+        "proteina":       {"min": 17.0,  "max": null, "unit": "%"},
+        "lisina":         {"min": 0.80,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.59,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.16,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.64,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.59,  "max": null, "unit": "%"},
+        "leucina":        {"min": 1.00,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.57,  "max": null, "unit": "%"},
+        "calcio":         {"min": 0.90,  "max": 1.20, "unit": "%"},
+        "fosforo_disp":   {"min": 0.40,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.15,  "max": 0.23, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 2800,  "max": 3000, "unit": "kcal/kg"}
+      }
+    },
+    "ponedora_6_12s": {
+      "label": "Ponedora huevos marrones — 6 a 12 semanas",
+      "species": "layer",
+      "nutrients": {
+        "proteina":       {"min": 15.0,  "max": null, "unit": "%"},
+        "lisina":         {"min": 0.56,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.49,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.13,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.53,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.49,  "max": null, "unit": "%"},
+        "leucina":        {"min": 0.80,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.47,  "max": null, "unit": "%"},
+        "calcio":         {"min": 0.80,  "max": 1.10, "unit": "%"},
+        "fosforo_disp":   {"min": 0.35,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.15,  "max": 0.23, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 2800,  "max": 3000, "unit": "kcal/kg"}
+      }
+    },
+    "ponedora_12_18s": {
+      "label": "Ponedora huevos marrones — 12 a 18 semanas",
+      "species": "layer",
+      "nutrients": {
+        "proteina":       {"min": 14.0,  "max": null, "unit": "%"},
+        "lisina":         {"min": 0.42,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.39,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.10,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.35,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.38,  "max": null, "unit": "%"},
+        "leucina":        {"min": 0.65,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.37,  "max": null, "unit": "%"},
+        "calcio":         {"min": 0.80,  "max": 1.10, "unit": "%"},
+        "fosforo_disp":   {"min": 0.30,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.15,  "max": 0.23, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 2850,  "max": 3050, "unit": "kcal/kg"}
+      }
+    },
+    "ponedora_18_1h": {
+      "label": "Ponedora huevos marrones — 18 semanas a 1er huevo",
+      "species": "layer",
+      "nutrients": {
+        "proteina":       {"min": 16.0,  "max": null, "unit": "%"},
+        "lisina":         {"min": 0.49,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.44,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.11,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.44,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.43,  "max": null, "unit": "%"},
+        "leucina":        {"min": 0.75,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.42,  "max": null, "unit": "%"},
+        "calcio":         {"min": 1.80,  "max": 2.50, "unit": "%"},
+        "fosforo_disp":   {"min": 0.35,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.15,  "max": 0.23, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 2850,  "max": 3050, "unit": "kcal/kg"}
+      }
+    },
+    "ponedora_postura": {
+      "label": "Ponedora huevos marrones — Postura",
+      "species": "layer",
+      "nutrients": {
+        "proteina":       {"min": 15.0,  "max": null, "unit": "%"},
+        "lisina":         {"min": 0.69,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.58,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.16,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.47,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.70,  "max": null, "unit": "%"},
+        "leucina":        {"min": 0.82,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.65,  "max": null, "unit": "%"},
+        "calcio":         {"min": 3.27,  "max": 4.50, "unit": "%"},
+        "fosforo_disp":   {"min": 0.25,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.15,  "max": 0.23, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 2850,  "max": 3050, "unit": "kcal/kg"}
+      }
+    },
+    "parrillero_0_35": {
+      "label": "Parrillero — 0 a 35 días (Inicio)",
+      "species": "broiler",
+      "nutrients": {
+        "proteina":       {"min": 23.0,  "max": 25.0, "unit": "%"},
+        "lisina":         {"min": 1.10,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.90,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.20,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.80,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.90,  "max": null, "unit": "%"},
+        "leucina":        {"min": 1.20,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.80,  "max": null, "unit": "%"},
+        "calcio":         {"min": 1.00,  "max": 1.20, "unit": "%"},
+        "fosforo_disp":   {"min": 0.45,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.20,  "max": 0.25, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 3100,  "max": 3300, "unit": "kcal/kg"}
+      }
+    },
+    "parrillero_36_65": {
+      "label": "Parrillero — 36 a 65 días (Crecimiento)",
+      "species": "broiler",
+      "nutrients": {
+        "proteina":       {"min": 20.0,  "max": 22.0, "unit": "%"},
+        "lisina":         {"min": 1.00,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.72,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.18,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.74,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.82,  "max": null, "unit": "%"},
+        "leucina":        {"min": 1.09,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.73,  "max": null, "unit": "%"},
+        "calcio":         {"min": 0.90,  "max": 1.10, "unit": "%"},
+        "fosforo_disp":   {"min": 0.35,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.15,  "max": 0.23, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 3150,  "max": 3350, "unit": "kcal/kg"}
+      }
+    },
+    "parrillero_66_85": {
+      "label": "Parrillero — 66 a 85 días (Acabado)",
+      "species": "broiler",
+      "nutrients": {
+        "proteina":       {"min": 18.0,  "max": 20.0, "unit": "%"},
+        "lisina":         {"min": 0.85,  "max": null, "unit": "%"},
+        "metcis":         {"min": 0.60,  "max": null, "unit": "%"},
+        "triptofano":     {"min": 0.16,  "max": null, "unit": "%"},
+        "treonina":       {"min": 0.68,  "max": null, "unit": "%"},
+        "valina":         {"min": 0.70,  "max": null, "unit": "%"},
+        "leucina":        {"min": 0.93,  "max": null, "unit": "%"},
+        "isoleucina":     {"min": 0.62,  "max": null, "unit": "%"},
+        "calcio":         {"min": 0.80,  "max": 1.00, "unit": "%"},
+        "fosforo_disp":   {"min": 0.30,  "max": null, "unit": "%"},
+        "sodio":          {"min": 0.12,  "max": 0.20, "unit": "%"},
+        "fibra":          {"min": null,  "max": 5.0,  "unit": "%"},
+        "ac_linoleico":   {"min": 1.00,  "max": null, "unit": "%"},
+        "em_kcal":        {"min": 3150,  "max": 3350, "unit": "kcal/kg"}
+      }
+    }
+  }
+}

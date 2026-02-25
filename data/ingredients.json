@@ -1,0 +1,454 @@
+{
+  "ingredients": [
+    {
+      "id": "aceite_vegetal",
+      "name": "Aceite vegetal",
+      "category": "Energético",
+      "default_price": 4.00,
+      "min_inclusion": 0, "max_inclusion": 6,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 8800
+      }
+    },
+    {
+      "id": "alfalfa_harina",
+      "name": "Alfalfa harina",
+      "category": "Fibroso",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 5,
+      "nutrients": {
+        "ms": 92, "proteina": 17.0, "lisina": 0.69, "metionina": 0.24, "metcis": 0.43,
+        "triptofano": 0.23, "treonina": 0.69, "valina": 0.84, "leucina": 1.19,
+        "isoleucina": 0.67, "fenilalanina": 0.81, "fe_ti": 1.62, "glicina": 0.82,
+        "gli_ser": 1.54, "arginina": 0.69, "calcio": 1.44, "fosforo_total": 0.23,
+        "fosforo_disp": 0.22, "sodio": 0.10, "fibra": 24.0, "ac_linoleico": 0.47,
+        "em_kcal": 1650
+      }
+    },
+    {
+      "id": "antibiotico",
+      "name": "Antibiótico",
+      "category": "Aditivo",
+      "default_price": 8.00,
+      "min_inclusion": 0, "max_inclusion": 0.1,
+      "nutrients": {
+        "ms": 98, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "avena_grano",
+      "name": "Avena grano",
+      "category": "Energético",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 20,
+      "nutrients": {
+        "ms": 92, "proteina": 11.8, "lisina": 0.50, "metionina": 0.18, "metcis": 0.40,
+        "triptofano": 0.16, "treonina": 0.43, "valina": 0.68, "leucina": 0.89,
+        "isoleucina": 0.52, "fenilalanina": 0.59, "fe_ti": 1.12, "glicina": 0.50,
+        "gli_ser": 0.90, "arginina": 0.79, "calcio": 0.06, "fosforo_total": 0.27,
+        "fosforo_disp": 0.05, "sodio": 0.05, "fibra": 10.5, "ac_linoleico": 1.47,
+        "em_kcal": 3235
+      }
+    },
+    {
+      "id": "caliza_molida",
+      "name": "Caliza molida",
+      "category": "Mineral",
+      "default_price": 1.00,
+      "min_inclusion": 0, "max_inclusion": 12,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 38.0, "fosforo_total": 0,
+        "fosforo_disp": 0.05, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "carbonato_calcio",
+      "name": "Carbonato calcio",
+      "category": "Mineral",
+      "default_price": 1.00,
+      "min_inclusion": 0, "max_inclusion": 12,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 38.0, "fosforo_total": 0,
+        "fosforo_disp": 0.02, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "cebada_grano",
+      "name": "Cebada grano",
+      "category": "Energético",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 30,
+      "nutrients": {
+        "ms": 92, "proteina": 11.0, "lisina": 0.40, "metionina": 0.18, "metcis": 0.42,
+        "triptofano": 0.14, "treonina": 0.37, "valina": 0.52, "leucina": 0.76,
+        "isoleucina": 0.37, "fenilalanina": 0.56, "fe_ti": 0.91, "glicina": 0.44,
+        "gli_ser": 0.90, "arginina": 0.52, "calcio": 0.03, "fosforo_total": 0.36,
+        "fosforo_disp": 0.17, "sodio": 0.03, "fibra": 5.5, "ac_linoleico": 0.83,
+        "em_kcal": 3025
+      }
+    },
+    {
+      "id": "coccidiostato",
+      "name": "Coccidiostato",
+      "category": "Aditivo",
+      "default_price": 5.00,
+      "min_inclusion": 0, "max_inclusion": 0.1,
+      "nutrients": {
+        "ms": 98, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "conchuela_molida",
+      "name": "Conchuela molida",
+      "category": "Mineral",
+      "default_price": 1.00,
+      "min_inclusion": 0, "max_inclusion": 12,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 38.0, "fosforo_total": 0.10,
+        "fosforo_disp": 0.10, "sodio": 0.20, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "dl_metionina",
+      "name": "DL-Metionina",
+      "category": "Aminoácido",
+      "default_price": 5.00,
+      "min_inclusion": 0, "max_inclusion": 0.5,
+      "nutrients": {
+        "ms": 99, "proteina": 58.0, "lisina": 0, "metionina": 99.0, "metcis": 99.0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 5020
+      }
+    },
+    {
+      "id": "fosfato_dicalcico",
+      "name": "Fosfato dicálcico",
+      "category": "Mineral",
+      "default_price": 5.00,
+      "min_inclusion": 0, "max_inclusion": 2.0,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 21.3, "fosforo_total": 18.7,
+        "fosforo_disp": 18.7, "sodio": 0.06, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "grasa_animal",
+      "name": "Grasa animal",
+      "category": "Energético",
+      "default_price": 2.00,
+      "min_inclusion": 0, "max_inclusion": 5,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 7700
+      }
+    },
+    {
+      "id": "grasa_pescado",
+      "name": "Grasa de pescado",
+      "category": "Energético",
+      "default_price": 2.00,
+      "min_inclusion": 0, "max_inclusion": 3,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 8250
+      }
+    },
+    {
+      "id": "harina_huesos",
+      "name": "Harina de huesos",
+      "category": "Mineral-Proteico",
+      "default_price": 2.00,
+      "min_inclusion": 0, "max_inclusion": 4,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 32.0, "fosforo_total": 15.0,
+        "fosforo_disp": 14.2, "sodio": 0.04, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "harina_pescado",
+      "name": "Harina de pescado",
+      "category": "Proteico",
+      "default_price": 1.50,
+      "min_inclusion": 0, "max_inclusion": 8,
+      "nutrients": {
+        "ms": 92, "proteina": 65.0, "lisina": 5.07, "metionina": 1.95, "metcis": 2.60,
+        "triptofano": 0.78, "treonina": 2.82, "valina": 3.46, "leucina": 4.98,
+        "isoleucina": 3.06, "fenilalanina": 2.75, "fe_ti": 4.97, "glicina": 3.68,
+        "gli_ser": 6.19, "arginina": 3.81, "calcio": 3.73, "fosforo_total": 2.43,
+        "fosforo_disp": 2.43, "sodio": 0.65, "fibra": 1.0, "ac_linoleico": 0.20,
+        "em_kcal": 2580
+      }
+    },
+    {
+      "id": "harina_sangre",
+      "name": "Harina de sangre",
+      "category": "Proteico",
+      "default_price": 1.50,
+      "min_inclusion": 0, "max_inclusion": 5,
+      "nutrients": {
+        "ms": 94, "proteina": 81.0, "lisina": 7.05, "metionina": 0.55, "metcis": 1.07,
+        "triptofano": 1.29, "treonina": 3.15, "valina": 7.28, "leucina": 10.5,
+        "isoleucina": 0.95, "fenilalanina": 5.66, "fe_ti": 7.73, "glicina": 4.59,
+        "gli_ser": 7.73, "arginina": 3.63, "calcio": 0.55, "fosforo_total": 0.42,
+        "fosforo_disp": 0.42, "sodio": 0.32, "fibra": 1.0, "ac_linoleico": 0.10,
+        "em_kcal": 2845
+      }
+    },
+    {
+      "id": "l_lisina_hcl",
+      "name": "L-Lisina HCl",
+      "category": "Aminoácido",
+      "default_price": 5.00,
+      "min_inclusion": 0, "max_inclusion": 0.5,
+      "nutrients": {
+        "ms": 99, "proteina": 15.4, "lisina": 78.4, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 3990
+      }
+    },
+    {
+      "id": "maiz_amarillo",
+      "name": "Maíz amarillo",
+      "category": "Energético",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 70,
+      "nutrients": {
+        "ms": 92, "proteina": 9.0, "lisina": 0.26, "metionina": 0.18, "metcis": 0.36,
+        "triptofano": 0.06, "treonina": 0.29, "valina": 0.40, "leucina": 1.00,
+        "isoleucina": 0.29, "fenilalanina": 0.38, "fe_ti": 0.68, "glicina": 0.33,
+        "gli_ser": 0.70, "arginina": 0.38, "calcio": 0.02, "fosforo_total": 0.28,
+        "fosforo_disp": 0.08, "sodio": 0.02, "fibra": 2.2, "ac_linoleico": 2.20,
+        "em_kcal": 3356
+      }
+    },
+    {
+      "id": "melaza_cana",
+      "name": "Melaza de caña",
+      "category": "Energético",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 5,
+      "nutrients": {
+        "ms": 74, "proteina": 4.4, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0.82, "fosforo_total": 0.08,
+        "fosforo_disp": 0.04, "sodio": 0.16, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 1958
+      }
+    },
+    {
+      "id": "pasta_algodon",
+      "name": "Pasta de algodón",
+      "category": "Proteico",
+      "default_price": 0.80,
+      "min_inclusion": 0, "max_inclusion": 10,
+      "nutrients": {
+        "ms": 93, "proteina": 41.0, "lisina": 1.59, "metionina": 0.55, "metcis": 1.14,
+        "triptofano": 0.50, "treonina": 1.30, "valina": 1.84, "leucina": 2.23,
+        "isoleucina": 1.31, "fenilalanina": 2.20, "fe_ti": 3.29, "glicina": 1.69,
+        "gli_ser": 3.37, "arginina": 4.35, "calcio": 0.20, "fosforo_total": 1.05,
+        "fosforo_disp": 0.30, "sodio": 0.04, "fibra": 12.0, "ac_linoleico": 2.47,
+        "em_kcal": 2320
+      }
+    },
+    {
+      "id": "pigmentante",
+      "name": "Pigmentante",
+      "category": "Aditivo",
+      "default_price": 1.00,
+      "min_inclusion": 0, "max_inclusion": 0.05,
+      "nutrients": {
+        "ms": 95, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "polvillo_arroz",
+      "name": "Polvillo de arroz",
+      "category": "Energético",
+      "default_price": 0.60,
+      "min_inclusion": 0, "max_inclusion": 15,
+      "nutrients": {
+        "ms": 91, "proteina": 13.0, "lisina": 0.59, "metionina": 0.26, "metcis": 0.53,
+        "triptofano": 0.12, "treonina": 0.48, "valina": 0.68, "leucina": 0.91,
+        "isoleucina": 0.45, "fenilalanina": 0.60, "fe_ti": 1.02, "glicina": 0.70,
+        "gli_ser": 1.29, "arginina": 0.96, "calcio": 0.07, "fosforo_total": 1.50,
+        "fosforo_disp": 0.22, "sodio": 0.07, "fibra": 11.4, "ac_linoleico": 3.57,
+        "em_kcal": 2980
+      }
+    },
+    {
+      "id": "premezcla_vm",
+      "name": "Premezcla V-M",
+      "category": "Aditivo",
+      "default_price": 6.00,
+      "min_inclusion": 0.1, "max_inclusion": 0.5,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0.20, "fosforo_total": 0,
+        "fosforo_disp": 0.10, "sodio": 0, "fibra": 4.0, "ac_linoleico": 0.50,
+        "em_kcal": 2820
+      }
+    },
+    {
+      "id": "quinua_grano",
+      "name": "Quinua grano",
+      "category": "Energético",
+      "default_price": 0.80,
+      "min_inclusion": 0, "max_inclusion": 20,
+      "nutrients": {
+        "ms": 92, "proteina": 12.0, "lisina": 1.50, "metionina": 0.60, "metcis": 1.40,
+        "triptofano": 0.10, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0.20, "fosforo_total": 0,
+        "fosforo_disp": 0.10, "sodio": 0, "fibra": 4.0, "ac_linoleico": 0.50,
+        "em_kcal": 2820
+      }
+    },
+    {
+      "id": "sal_comun",
+      "name": "Sal común",
+      "category": "Mineral",
+      "default_price": 0.20,
+      "min_inclusion": 0, "max_inclusion": 0.5,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 0, "fosforo_total": 0,
+        "fosforo_disp": 0, "sodio": 39.0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "sorgo_grano",
+      "name": "Sorgo grano",
+      "category": "Energético",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 40,
+      "nutrients": {
+        "ms": 89, "proteina": 9.0, "lisina": 0.21, "metionina": 0.16, "metcis": 0.33,
+        "triptofano": 0.80, "treonina": 0.29, "valina": 0.44, "leucina": 1.14,
+        "isoleucina": 0.35, "fenilalanina": 0.47, "fe_ti": 0.81, "glicina": 0.31,
+        "gli_ser": 0.71, "arginina": 0.35, "calcio": 0.04, "fosforo_total": 0.30,
+        "fosforo_disp": 0.06, "sodio": 0.01, "fibra": 8.9, "ac_linoleico": 1.13,
+        "em_kcal": 3288
+      }
+    },
+    {
+      "id": "subprod_trigo",
+      "name": "Subproductos trigo",
+      "category": "Energético",
+      "default_price": 0.30,
+      "min_inclusion": 0, "max_inclusion": 20,
+      "nutrients": {
+        "ms": 92, "proteina": 15.0, "lisina": 0.69, "metionina": 0.21, "metcis": 0.53,
+        "triptofano": 0.20, "treonina": 0.49, "valina": 0.71, "leucina": 1.07,
+        "isoleucina": 0.58, "fenilalanina": 0.64, "fe_ti": 1.09, "glicina": 0.63,
+        "gli_ser": 1.38, "arginina": 1.15, "calcio": 0.12, "fosforo_total": 0.85,
+        "fosforo_disp": 0.30, "sodio": 0.12, "fibra": 7.5, "ac_linoleico": 1.87,
+        "em_kcal": 2000
+      }
+    },
+    {
+      "id": "suplamin_difos",
+      "name": "Suplamin DIFOS",
+      "category": "Mineral",
+      "default_price": 5.00,
+      "min_inclusion": 0, "max_inclusion": 2.0,
+      "nutrients": {
+        "ms": 99, "proteina": 0, "lisina": 0, "metionina": 0, "metcis": 0,
+        "triptofano": 0, "treonina": 0, "valina": 0, "leucina": 0,
+        "isoleucina": 0, "fenilalanina": 0, "fe_ti": 0, "glicina": 0,
+        "gli_ser": 0, "arginina": 0, "calcio": 18.0, "fosforo_total": 13.0,
+        "fosforo_disp": 13.0, "sodio": 0, "fibra": 0, "ac_linoleico": 0,
+        "em_kcal": 0
+      }
+    },
+    {
+      "id": "torta_soya",
+      "name": "Torta de soya",
+      "category": "Proteico",
+      "default_price": 0.80,
+      "min_inclusion": 0, "max_inclusion": 40,
+      "nutrients": {
+        "ms": 93, "proteina": 44.0, "lisina": 2.69, "metionina": 0.62, "metcis": 1.28,
+        "triptofano": 0.74, "treonina": 1.72, "valina": 2.07, "leucina": 3.39,
+        "isoleucina": 1.96, "fenilalanina": 2.16, "fe_ti": 4.07, "glicina": 1.90,
+        "gli_ser": 4.19, "arginina": 3.14, "calcio": 0.29, "fosforo_total": 0.65,
+        "fosforo_disp": 0.27, "sodio": 0.01, "fibra": 7.0, "ac_linoleico": 0.40,
+        "em_kcal": 2650
+      }
+    },
+    {
+      "id": "trigo_grano",
+      "name": "Trigo grano",
+      "category": "Energético",
+      "default_price": 0.50,
+      "min_inclusion": 0, "max_inclusion": 40,
+      "nutrients": {
+        "ms": 93, "proteina": 12.6, "lisina": 0.37, "metionina": 0.21, "metcis": 0.51,
+        "triptofano": 0.16, "treonina": 0.39, "valina": 0.57, "leucina": 0.89,
+        "isoleucina": 0.44, "fenilalanina": 0.60, "fe_ti": 1.03, "glicina": 0.59,
+        "gli_ser": 1.18, "arginina": 0.60, "calcio": 0.05, "fosforo_total": 0.37,
+        "fosforo_disp": 0.13, "sodio": 0.04, "fibra": 3.0, "ac_linoleico": 0.59,
+        "em_kcal": 3475
+      }
+    }
+  ]
+}

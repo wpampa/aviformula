@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  aviformula:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      # Montar data para edición sin reconstruir imagen
+      - ./data:/app/data
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped

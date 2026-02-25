@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1B5E20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>AviFormula — Formulación de Alimento</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap');
+
+:root{
+  --primary:   #1B5E20;
+  --secondary: #0D47A1;
+  --accent:    #FBC02D;
+
+  --bg:   #F4F1E8;
+  --surf: #FFFFFF;
+  --surf2:#FBFAF6;
+
+  --bdr:  rgba(33,33,33,.16);
+  --bdr2: rgba(33,33,33,.22);
+
+  --text:  #212121;
+  --text2: rgba(33,33,33,.72);
+  --text3: rgba(33,33,33,.50);
+
+  --ok:    #43A047;
+  --mild:  #FFB300;
+  --risk:  #EF6C00;
+  --bad:   #D32F2F;
+
+  --font: 'Open Sans', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  --touch: 48px;
+
+  --tbl-hdr-bg:   var(--primary);
+  --tbl-hdr-txt:  #ffffff;
+  --tbl-hdr-bdr:  rgba(255,255,255,.35);
+
+  --tbl-row-bg:   #ffffff;
+  --tbl-row-alt:  #f7f5ee;
+  --tbl-val-txt:  var(--text);
+
+  --tbl-tot-bg:   rgba(27,94,32,.10);
+  --tbl-tot-txt:  var(--primary);
+
+  --tbl-req-bg:   rgba(13,71,161,.08);
+  --tbl-req-txt:  var(--secondary);
+
+  --tbl-dif-pos:  var(--ok);
+  --tbl-dif-neg:  var(--bad);
+
+  --tbl-out-bg:   rgba(33,33,33,.04);
+  --tbl-out-txt:  rgba(33,33,33,.55);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+
+/* ✅ para footer pegado abajo */
+html, body{ height:100%; }
+
+html{ font-size:16px; }
+
+/* ✅ body en columna, main empuja footer */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── HEADER (centrado) ── */
+.hdr{
+  background: var(--primary);
+  border-bottom: 3px solid rgba(0,0,0,.12);
+  padding: 12px 16px;
+  display:flex;
+  justify-content:center;     /* ✅ centra contenido */
+  position: sticky; top:0; z-index:200;
+}
+.hdr-inner{
+  width:100%;
+  max-width:1200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;     /* ✅ centra texto */
+  gap:12px;
+  text-align:center;
+}
+.hdr-icon{ font-size:28px; }
+.hdr-title{ font-size:1.3rem; font-weight:800; color:#fff; letter-spacing:-.4px; }
+.hdr-sub{ font-size:.68rem; color:rgba(255,255,255,.78); font-weight:600; letter-spacing:.4px; margin-top:1px; }
+
+/* ── LAYOUT ── */
+.main{
+  max-width:1200px;
+  margin:0 auto;
+  padding:12px;
+  flex:1; /* ✅ empuja footer al final */
+}
+@media(min-width:820px){
+  .main{ display:grid; grid-template-columns:360px 1fr; gap:16px; align-items:start; }
+}
+
+/* ── CARD ── */
+.card{
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  overflow:hidden;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.05);
+}
+@media(min-width:820px){ .card{ margin-bottom:0; } }
+.card-hdr{
+  background: var(--surf2);
+  border-bottom: 1px solid var(--bdr);
+  padding: 10px 14px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text2);
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  display:flex; align-items:center; gap:6px;
+}
+.card-body{ padding:14px; }
+
+/* ── FORM ── */
+.flabel{
+  display:block;
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--text2);
+  margin-bottom:5px;
+  letter-spacing:.3px;
+}
+select, input[type="number"], input[type="text"]{
+  width:100%;
+  background:#fff;
+  border:1px solid var(--bdr2);
+  border-radius: 9px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: var(--font);
+  font-size: 1rem;
+  height: var(--touch);
+  outline:none;
+  -webkit-appearance:none;
+  appearance:none;
+}
+select:focus, input:focus{
+  border-color: rgba(13,71,161,.45);
+  box-shadow: 0 0 0 3px rgba(13,71,161,.12);
+}
+select{
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23212121' stroke-opacity='.55' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  padding-right:32px;
+}
+.fgroup{ margin-bottom:12px; }
+
+/* ── BTN CALCULAR ── */
+.btn-calc{
+  width:100%;
+  background: var(--secondary);
+  color:#fff;
+  border:2px solid rgba(0,0,0,.10);
+  border-radius: 10px;
+  height:54px;
+  font-size:1.05rem;
+  font-weight:800;
+  font-family:var(--font);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  transition: transform .08s, filter .15s;
+  letter-spacing:-.2px;
+}
+.btn-calc:active{ transform: translateY(1px); filter: brightness(.95); }
+.btn-calc:disabled{ opacity:.55; cursor:not-allowed; }
+.spinner{ width:20px; height:20px; border:3px solid #fff; border-top-color:transparent; border-radius:50%; animation:spin .7s linear infinite; display:none; }
+.btn-calc.loading .spinner{ display:block; }
+.btn-calc.loading .btn-txt{ display:none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── BÚSQUEDA ── */
+.search-wrap{ position:relative; margin-bottom:10px; }
+.search-wrap input{ padding-left:36px; font-size:.95rem; height:44px; }
+.search-wrap::before{
+  content:'🔍';
+  position:absolute; left:10px; top:50%;
+  transform: translateY(-50%);
+  font-size:13px;
+  pointer-events:none;
+  opacity:.75;
+}
+
+/* ── SEL BTNS ── */
+.sel-btns{ display:flex; gap:6px; margin-bottom:10px; }
+.sel-btn{
+  flex:1;
+  background:#fff;
+  border:1px solid var(--bdr2);
+  border-radius: 9px;
+  color: var(--text2);
+  font-size: .78rem;
+  font-weight: 700;
+  height:38px;
+  cursor:pointer;
+  transition: transform .08s, background .15s;
+}
+.sel-btn:active{ transform: translateY(1px); background: rgba(13,71,161,.06); color: var(--secondary); }
+
+/* ── LISTA INGREDIENTES ── */
+.ing-scroll{ max-height:390px; overflow-y:auto; scrollbar-width:thin; scrollbar-color: rgba(0,0,0,.25) transparent; }
+.cat-title{
+  font-size:.66rem;
+  font-weight:800;
+  color: var(--text3);
+  letter-spacing: .9px;
+  text-transform: uppercase;
+  padding: 5px 2px 3px;
+  border-bottom: 1px solid var(--bdr);
+  margin-bottom: 4px;
+  margin-top: 8px;
+}
+.cat-title:first-child{ margin-top:0; }
+
+.ing-row{
+  display:grid;
+  grid-template-columns: var(--touch) 1fr 90px;
+  align-items:center;
+  gap:5px;
+  min-height: var(--touch);
+  padding: 5px 5px;
+  border-radius: 10px;
+  margin-bottom: 3px;
+  transition: background .1s;
+}
+.ing-row:active{ background: rgba(13,71,161,.06); }
+.ing-row.inactive{ opacity:.42; }
+
+.chk-wrap{ display:flex; align-items:center; justify-content:center; width:var(--touch); height:var(--touch); cursor:pointer; }
+.ing-chk{ width:22px; height:22px; accent-color: var(--secondary); cursor:pointer; }
+
+.ing-name{ font-size:.86rem; font-weight:700; color: var(--text); cursor:pointer; line-height:1.25; }
+.ing-name small{ display:block; color: var(--text3); font-size:.68rem; font-weight:600; }
+
+.ing-price{
+  background:#fff;
+  border:1px solid var(--bdr2);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 700;
+  padding:5px 6px;
+  width:100%;
+  text-align:right;
+  outline:none;
+  height:36px;
+}
+.ing-price:focus{ border-color: rgba(13,71,161,.45); box-shadow: 0 0 0 3px rgba(13,71,161,.10); }
+.ing-price:disabled{ opacity:.35; }
+.price-unit{ font-size:.60rem; color: var(--text3); text-align:right; margin-top:1px; font-weight:600; }
+
+/* ─────────────────────────────────────────────────────────────
+   ✅ TABS: tamaño fijo, NO se estiran
+   ───────────────────────────────────────────────────────────── */
+.tab-bar{
+  display:flex;
+  justify-content:center;
+  gap: 24px;
+  background: var(--surf2);
+  border-bottom:1px solid var(--bdr);
+  padding: 0 12px;
+}
+.tab-btn{
+  flex: 0 0 auto;            /* ✅ evita estirarse */
+  width: 220px;              /* ✅ tamaño fijo */
+  height: 52px;
+  padding: 0 12px;
+  background:none;
+  border:none;
+  border-bottom: 3px solid transparent;
+  color: var(--text2);
+  font-size: .90rem;
+  font-weight: 900;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.tab-btn.active{ color: var(--secondary); border-bottom-color: var(--accent); }
+.tab-content{ display:none; }
+.tab-content.active{ display:block; }
+
+/* ── VISTA PRODUCTOR ── */
+.cost-card{
+  background:#fff;
+  border: 2px solid rgba(27,94,32,.20);
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:14px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+}
+.cost-lbl{ font-size:.72rem; font-weight:700; color: var(--text2); letter-spacing:.2px; }
+.cost-val{ font-size:2rem; font-weight:800; color: var(--primary); line-height:1.1; }
+.cost-sub{ font-size:.72rem; font-weight:600; color: var(--text2); margin-top:2px; }
+
+.summary-line{
+  margin-top:10px;
+  font-size:.82rem;
+  font-weight:700;
+  color: var(--text2);
+  line-height: 1.3;
+}
+.summary-line b{
+  font-weight: 900;
+  color: var(--text);
+  padding: 0 2px;
+}
+.status-badge{ font-size:.85rem; font-weight:900; padding:8px 16px; border-radius:20px; white-space:nowrap; }
+.s-ok{ background: rgba(67,160,71,.12); color: var(--ok); border:1px solid rgba(67,160,71,.35); }
+.s-warn{ background: rgba(239,108,0,.12); color: var(--risk); border:1px solid rgba(239,108,0,.35); }
+
+/* ── TABLAS ── */
+.tbl-wrap{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border-radius:10px;
+  margin-bottom:14px;
+  border:1px solid var(--bdr);
+  background:#fff;
+}
+
+table.red-tbl{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.82rem;
+  font-family: var(--font);
+  background: var(--tbl-row-bg);
+}
+
+.red-tbl .th-titulo{
+  background: var(--tbl-hdr-bg);
+  color: var(--tbl-hdr-txt);
+  font-weight:800;
+  font-size:.90rem;
+  padding:10px 10px;
+  text-align:center;
+  letter-spacing:.2px;
+  border:1px solid var(--tbl-hdr-bdr);
+}
+
+.red-tbl thead tr.hdr-row th{
+  background: var(--tbl-hdr-bg);
+  color: var(--tbl-hdr-txt);
+  padding:8px 9px;
+  text-align:right;
+  border:1px solid var(--tbl-hdr-bdr);
+  font-size:.74rem;
+  font-weight:800;
+}
+
+.red-tbl thead tr.hdr-row th:first-child,
+.red-tbl thead tr.hdr-row th:nth-child(2),
+.red-tbl thead tr.hdr-row th:nth-child(3),
+.red-tbl thead tr.hdr-row th:nth-child(4){ text-align:left; }
+
+.red-tbl tbody tr.data-row td{
+  background: var(--tbl-row-bg);
+  color: var(--tbl-val-txt);
+  padding:7px 9px;
+  border:1px solid var(--bdr);
+  text-align:right;
+  font-size:.82rem;
+  font-weight:600;
+}
+.red-tbl tbody tr.data-row:nth-child(even) td{ background: var(--tbl-row-alt); }
+
+.red-tbl tbody tr.data-row td:nth-child(1),
+.red-tbl tbody tr.data-row td:nth-child(2),
+.red-tbl tbody tr.data-row td:nth-child(3),
+.red-tbl tbody tr.data-row td:nth-child(4){ text-align:left; }
+
+.red-tbl tbody tr.data-row td:nth-child(3){ color: var(--text2); font-size:.74rem; font-weight:700; }
+
+.red-tbl tbody tr.data-row td:nth-child(2){
+  font-weight: 800;
+  color: var(--text);
+  max-width: 260px;
+  overflow:hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.red-tbl tbody td.num-col{
+  text-align:center !important;
+  color: var(--accent);
+  font-weight:900;
+  width:42px;
+  font-size: .84rem;
+}
+
+.red-tbl tbody tr.data-row td.pct-col,
+.red-tbl tbody tr.data-row td.kg-col{
+  color: var(--primary);
+  font-weight:900;
+}
+
+/* Total */
+.red-tbl tbody tr.tot-row td{
+  background: var(--tbl-tot-bg);
+  color: var(--tbl-tot-txt);
+  padding:8px 9px;
+  border:1px solid rgba(27,94,32,.25);
+  text-align:right;
+  font-weight:900;
+  font-size:.82rem;
+}
+.red-tbl tbody tr.tot-row td:first-child{ text-align:left; }
+
+/* Requerimiento / Diferencia */
+.red-tbl tbody tr.req-row td{
+  background: var(--tbl-req-bg);
+  color: var(--tbl-req-txt);
+  padding:7px 9px;
+  border:1px solid rgba(13,71,161,.18);
+  text-align:right;
+  font-size:.74rem;
+  font-weight:800;
+}
+.red-tbl tbody tr.req-row td:first-child{ text-align:left; font-weight:900; }
+
+.red-tbl tbody tr.dif-row td{
+  background: var(--tbl-req-bg);
+  color: var(--tbl-dif-pos);
+  padding:7px 9px;
+  border:1px solid rgba(13,71,161,.18);
+  text-align:right;
+  font-size:.74rem;
+  font-weight:800;
+}
+.red-tbl tbody tr.dif-row td:first-child{ text-align:left; font-weight:900; }
+
+.dif-neg{ color: var(--tbl-dif-neg) !important; }
+.dif-pos{ color: var(--tbl-dif-pos) !important; }
+
+.red-tbl tfoot td{
+  background: #fff;
+  padding: 7px 9px;
+  border: 1px solid var(--bdr);
+  font-size: .64rem;
+  text-align: center;
+  font-weight:800;
+}
+
+.red-tbl tbody tr.data-row.row-out td{
+  background: var(--tbl-out-bg) !important;
+  color: var(--tbl-out-txt) !important;
+}
+.red-tbl tbody tr.data-row.row-out td.pct-col,
+.red-tbl tbody tr.data-row.row-out td.kg-col{
+  color: rgba(33,33,33,.55) !important;
+  font-weight:700;
+}
+
+/* ── CHIPS NUTRIENTES ── */
+.nut-grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); gap:6px; margin-bottom:14px; }
+.nut-chip{
+  background:#fff;
+  border-radius:10px;
+  padding:8px 9px;
+  border:1px solid var(--bdr);
+}
+.nut-chip.ok{ border-color: rgba(67,160,71,.35); }
+.nut-chip.warn{ border-color: rgba(239,108,0,.35); }
+.nut-chip.err{ border-color: rgba(211,47,47,.35); }
+.nc-lbl{ font-size:.62rem; font-weight:700; color: var(--text3); margin-bottom:3px; }
+.nc-val{ font-size:.98rem; font-weight:900; }
+.nc-val.ok{ color: var(--ok); }
+.nc-val.warn{ color: var(--risk); }
+.nc-val.err{ color: var(--bad); }
+.nc-req{ font-size:.60rem; font-weight:700; color: var(--text3); margin-top:1px; }
+
+/* ── SEC TITLE ── */
+.sec-title{
+  font-size:.66rem;
+  font-weight:900;
+  color: var(--text3);
+  letter-spacing: .9px;
+  text-transform: uppercase;
+  margin: 14px 0 7px;
+}
+.sec-title:first-child{ margin-top:0; }
+
+/* ── ALERTS ── */
+.alerts-box{ display:flex; flex-direction:column; gap:6px; margin-top:12px; }
+.alert-item{
+  background: rgba(239,108,0,.10);
+  border: 1px solid rgba(239,108,0,.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size:.82rem;
+  color: var(--risk);
+  font-weight:700;
+  line-height:1.4;
+}
+
+/* ── INFEASIBLE ── */
+.infeas-box{
+  background: rgba(211,47,47,.08);
+  border: 1px solid rgba(211,47,47,.25);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.infeas-title{ color: var(--bad); font-weight:900; font-size:.95rem; margin-bottom:10px; }
+.infeas-issue{
+  background: rgba(255,255,255,.65);
+  border-radius:10px;
+  padding:10px 12px;
+  margin-bottom:8px;
+  font-size:.82rem;
+  color: var(--text);
+  line-height:1.5;
+  border: 1px solid rgba(33,33,33,.10);
+  font-weight:700;
+}
+.sugg-box{
+  background: rgba(67,160,71,.06);
+  border: 1px solid rgba(67,160,71,.20);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.sugg-title{ color: var(--ok); font-size:.76rem; font-weight:900; margin-bottom:6px; }
+.sugg-item{ font-size:.80rem; color: var(--text2); font-weight:700; margin-bottom:3px; }
+.sugg-item::before{ content:'→ '; color: var(--primary); font-weight:900; }
+
+/* ── PLACEHOLDER ── */
+.placeholder{ text-align:center; padding:44px 20px; color: var(--text3); }
+.ph-icon{ font-size:50px; margin-bottom:12px; }
+.ph-txt{ font-size:.95rem; font-weight:700; line-height:1.7; }
+
+/* ── EXPORT BAR ── */
+.export-bar{ display:flex; gap:8px; padding:10px 14px; border-top:1px solid var(--bdr); background: var(--surf2); }
+.btn-exp{
+  background:#fff;
+  border:1px solid var(--bdr2);
+  border-radius: 10px;
+  color: var(--text2);
+  font-size:.78rem;
+  font-weight:800;
+  height:38px;
+  padding:0 14px;
+  cursor:pointer;
+  transition: transform .08s, background .15s;
+}
+.btn-exp:active{ transform: translateY(1px); background: rgba(13,71,161,.06); color: var(--secondary); }
+
+/* ── NOTE ── */
+.note-box{
+  background: rgba(251,192,45,.22);
+  border: 1px solid rgba(251,192,45,.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size:.78rem;
+  font-weight:700;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height:1.5;
+}
+.note-box strong{ color: var(--text); font-weight:900; }
+
+/* ── FOOTER ── */
+.footer{
+  background: var(--primary);
+  border-top: 3px solid rgba(0,0,0,.12);
+  padding: 12px 16px;
+  color: rgba(255,255,255,.92);
+  margin-top:auto; /* ✅ seguridad extra */
+}
+.footer .footer-inner{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  text-align:center;
+}
+.footer .footer-sub{ font-size:.90rem; font-weight:600; color:rgba(255,255,255,.78); margin-top:1px; }
+</style>
+</head>
+
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-icon">🐔</div>
+    <div>
+      <div class="hdr-title">AviFormula: Sistema de formulación nutricional avícola</div>
+      <div class="hdr-sub">FORMULACIÓN DE ALIMENTO · MÍNIMO COSTO · CON ALIMENTOS DISPONIBLES</div>
+      
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ═══ PANEL IZQUIERDO ═══ -->
+  <div>
+
+    <div class="card">
+      <div class="card-hdr">⚙️ Configuración</div>
+      <div class="card-body">
+        <div class="fgroup">
+          <label class="flabel">TIPO DE AVE / FASE</label>
+          <select id="phaseSelect" onchange="onPhaseChange()">
+            <option value="">Cargando...</option>
+          </select>
+        </div>
+
+        <div class="note-box">
+          💡 Ingrese el <strong>precio que pagó por kg</strong> de cada ingrediente (S/.).
+          El resultado muestra el costo de <strong>100 kg</strong> de alimento preparado.
+        </div>
+
+        <button class="btn-calc" id="btnCalc" onclick="runOptimize()">
+          <div class="spinner"></div>
+          <span class="btn-txt">⚡ CALCULAR RECETA</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">🌾 Ingredientes disponibles hoy</div>
+      <div class="card-body">
+        <div class="search-wrap">
+          <input type="text" id="searchIng" placeholder="Buscar ingrediente..." oninput="filterIng()">
+        </div>
+        <div class="sel-btns">
+          <button class="sel-btn" onclick="selAll(true)">✓ Todos</button>
+          <button class="sel-btn" onclick="selAll(false)">✕ Ninguno</button>
+          <button class="sel-btn" onclick="selCommon()">★ Comunes</button>
+        </div>
+        <div class="ing-scroll">
+          <div id="ingList">Cargando...</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ PANEL DERECHO ═══ -->
+  <div>
+    <div class="card" id="resultsCard">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('prod')">👨‍🌾 Productor</button>
+        <button class="tab-btn" onclick="switchTab('tech')">📊 Vista Técnica</button>
+      </div>
+
+      <div id="tab-prod" class="tab-content active">
+        <div class="card-body" id="prodContent">
+          <div class="placeholder">
+            <div class="ph-icon">🐣</div>
+            <div class="ph-txt">
+              Marque los ingredientes disponibles,<br>
+              elija la fase y presione <strong>CALCULAR RECETA</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-tech" class="tab-content">
+        <div class="card-body" id="techContent">
+          <div class="placeholder">
+            <div class="ph-icon">📋</div>
+            <div class="ph-txt">La vista técnica aparecerá aquí.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-bar" id="exportBar" style="display:none">
+        <button class="btn-exp" onclick="exportCSV()">⬇ CSV / Excel</button>
+        <button class="btn-exp" onclick="window.print()">🖨 Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<footer class="footer">
+  <div class="footer-inner">
+        <div>
+        <div class="footer-sub">© 2026. Ramirez Arenas, Sandro y Et al. AviFormula.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── Estado global ────────────────────────────────────────────
+let allIng = [], allPhases = {}, lastResult = null;
+
+// Mismo orden que app.py
+const NUT_IDS = [
+  'proteina','metcis','calcio','fosforo_disp','sodio','ac_linoleico','fibra','em_kcal',
+  'lisina','triptofano','treonina','valina','leucina','isoleucina'
+];
+const NUT_LBL = {
+  proteina:'Prot. %', metcis:'Met-Cis %', calcio:'Ca %',
+  fosforo_disp:'Fos-Dis %', sodio:'Sodio %', ac_linoleico:'Ac.Lin. %',
+  fibra:'Fibra %', em_kcal:'EM kcal/kg',
+  lisina:'Lisina %', triptofano:'Tript. %', treonina:'Treon. %',
+  valina:'Valina %', leucina:'Leucina %', isoleucina:'Isol. %'
+};
+
+const COMMON = ['maiz_amarillo','torta_soya','caliza_molida','fosfato_dicalcico',
+                'sal_comun','dl_metionina','premezcla_vm','aceite_vegetal'];
+
+// ─── Init ─────────────────────────────────────────────────────
+async function init() {
+  try {
+    const [pr,ir] = await Promise.all([fetch('/api/phases'),fetch('/api/ingredients')]);
+    allPhases = await pr.json();
+    allIng    = await ir.json();
+    renderPhases(); renderIng();
+  } catch(e) {
+    document.getElementById('ingList').innerHTML =
+      `<div style="color:var(--bad);font-size:.9rem;padding:8px">Error: ${e.message}</div>`;
+  }
+}
+
+function renderPhases() {
+  document.getElementById('phaseSelect').innerHTML =
+    Object.entries(allPhases).map(([id,p])=>`<option value="${id}">${p.label}</option>`).join('');
+}
+
+function onPhaseChange() {
+  const pm = document.getElementById('cb_premezcla_vm');
+  if (pm && !pm.checked) { pm.checked = true; toggleIng('premezcla_vm', true); }
+}
+
+// ─── Ingredientes ─────────────────────────────────────────────
+function renderIng(filter='') {
+  const fl   = filter.toLowerCase();
+  const cats = {};
+  allIng.forEach(ing => {
+    if (fl && !ing.name.toLowerCase().includes(fl)) return;
+    (cats[ing.category]=cats[ing.category]||[]).push(ing);
+  });
+
+  const el = document.getElementById('ingList');
+  el.innerHTML = '';
+
+  for (const [cat,ings] of Object.entries(cats)) {
+    const g = document.createElement('div');
+    g.innerHTML = `<div class="cat-title">${cat}</div>`;
+    ings.forEach(ing => {
+      const isCom = COMMON.includes(ing.id);
+      const row   = document.createElement('div');
+      row.className = 'ing-row'+(isCom?'':' inactive');
+      row.id = 'row_'+ing.id;
+      row.innerHTML = `
+        <label class="chk-wrap" for="cb_${ing.id}">
+          <input type="checkbox" class="ing-chk" id="cb_${ing.id}"
+            ${isCom?'checked':''} onchange="toggleIng('${ing.id}',this.checked)">
+        </label>
+        <label for="cb_${ing.id}" class="ing-name">
+          ${ing.name}
+          <small>máx ${ing.max_inclusion}%${ing.min_inclusion>0?' · mín '+ing.min_inclusion+'%':''}</small>
+        </label>
+        <div>
+          <input type="number" class="ing-price" id="price_${ing.id}"
+            value="${ing.default_price}" min="0" step="0.05"
+            ${isCom?'':'disabled'} title="S/. por kg">
+          <div class="price-unit">S/./kg</div>
+        </div>`;
+      g.appendChild(row);
+    });
+    el.appendChild(g);
+  }
+
+  if (!el.innerHTML)
+    el.innerHTML='<div style="color:var(--text3);font-size:.9rem;padding:8px">Sin resultados</div>';
+}
+
+function filterIng() { renderIng(document.getElementById('searchIng').value); }
+function toggleIng(id,checked) {
+  const p=document.getElementById('price_'+id);
+  const r=document.getElementById('row_'+id);
+  if(p) p.disabled=!checked;
+  if(r) r.classList.toggle('inactive',!checked);
+}
+function selAll(v) { allIng.forEach(i=>{ const cb=document.getElementById('cb_'+i.id); if(cb){cb.checked=v;toggleIng(i.id,v);} }); }
+function selCommon() { allIng.forEach(i=>{ const v=COMMON.includes(i.id); const cb=document.getElementById('cb_'+i.id); if(cb){cb.checked=v;toggleIng(i.id,v);} }); }
+
+// ─── Calcular ─────────────────────────────────────────────────
+async function runOptimize() {
+  const btn = document.getElementById('btnCalc');
+  btn.classList.add('loading'); btn.disabled = true;
+  try {
+    const phaseId = document.getElementById('phaseSelect').value;
+    const avIds=[], prices={};
+
+    allIng.forEach(ing=>{
+      const cb=document.getElementById('cb_'+ing.id);
+      if(cb?.checked){
+        avIds.push(ing.id);
+        const p=document.getElementById('price_'+ing.id);
+        prices[ing.id]=parseFloat(p?.value)||ing.default_price;
+      }
+    });
+
+    const res  = await fetch('/api/optimize',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({phase_id:phaseId,available_ids:avIds,prices})
+    });
+
+    const data = await res.json();
+    lastResult = data;
+    renderResults(data);
+
+  } catch(e) {
+    renderError('Error de conexión: '+e.message);
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled=false;
+  }
+}
+
+// ─── Render resultados ────────────────────────────────────────
+function renderResults(data) {
+  if (data.status==='infeasible' || data.status==='error') {
+    renderInfeasible(data);
+    document.getElementById('exportBar').style.display='none';
+    return;
+  }
+  renderProducer(data);
+  renderTechnical(data);
+  document.getElementById('exportBar').style.display='flex';
+  switchTab('prod');
+}
+
+function renderInfeasible(data) {
+  const issues = data.issues||[];
+  let html = `<div class="infeas-box"><div class="infeas-title">❌ No hay solución posible</div>
+    ${issues.length ? issues.map(i=>`<div class="infeas-issue">⚠ ${i.message}</div>`).join('')
+      : `<div class="infeas-issue">${data.message||''}</div>`}`;
+  if ((data.suggestions||[]).length)
+    html += `<div class="sugg-box"><div class="sugg-title">💡 QUÉ AGREGAR</div>
+      ${data.suggestions.map(s=>`<div class="sugg-item">${s}</div>`).join('')}</div>`;
+  html += '</div>';
+  document.getElementById('prodContent').innerHTML = html;
+  document.getElementById('techContent').innerHTML = html;
+}
+
+function renderError(msg) {
+  const h=`<div class="infeas-box"><div class="infeas-title">❌ Error</div><div class="infeas-issue">${msg}</div></div>`;
+  document.getElementById('prodContent').innerHTML=h;
+  document.getElementById('techContent').innerHTML=h;
+}
+
+function renderProducer(data) {
+  const bal    = data.nutrient_balance||{};
+  const recipe = data.recipe||[];
+  const cost   = data.cost_100kg;
+
+  const sCls = data.overall==='CUMPLE'?'s-ok':'s-warn';
+
+  const chips = NUT_IDS.map(nid=>{
+    const b=bal[nid]; if(!b||(!b.req_min&&!b.req_max)) return '';
+    const cls=b.status==='deficit'?'err':b.status==='excess'?'warn':'ok';
+    const reqTxt=b.req_min!=null&&b.req_max!=null?`${b.req_min}–${b.req_max}`:
+                 b.req_min!=null?`≥${b.req_min}`:b.req_max!=null?`≤${b.req_max}`:'';
+    const dec=nid==='em_kcal'?0:3;
+    return `<div class="nut-chip ${cls}">
+      <div class="nc-lbl">${NUT_LBL[nid]}</div>
+      <div class="nc-val ${cls}">${b.value.toFixed(dec)}</div>
+      <div class="nc-req">${reqTxt}</div>
+    </div>`;
+  }).join('');
+
+  const rows = recipe.map((r,i)=>`
+    <tr class="data-row ${r.row_class||''}">
+      <td class="num-col">${i+1}</td>
+      <td>${r.name}</td><td>${r.category}</td>
+      <td class="pct-col">${r.inclusion_pct.toFixed(3)}</td>
+      <td class="kg-col">${r.kg_por_100kg.toFixed(3)}</td>
+      <td>S/.${r.price_kg.toFixed(2)}</td>
+      <td>S/.${r.cost_contrib.toFixed(3)}</td>
+    </tr>`).join('');
+
+  const alerts = data.alerts||[];
+  const alertsHtml = alerts.length
+    ? `<div class="alerts-box">${alerts.map(a=>`<div class="alert-item">${a}</div>`).join('')}</div>`
+    : '';
+
+  const sel  = data.selected_count ?? recipe.length;
+  const used = data.used_count ?? recipe.filter(r=>r.used).length;
+  const un   = data.unused_count ?? (sel-used);
+
+  document.getElementById('prodContent').innerHTML = `
+    <div class="cost-card">
+      <div>
+        <div class="cost-lbl">COSTO DE 100 kg DE ALIMENTO</div>
+        <div class="cost-val">S/. ${cost.toFixed(2)}</div>
+        <div class="cost-sub">${data.phase_label||''}</div>
+        <div class="summary-line">Seleccionados: <b>${sel}</b> · Usados: <b>${used}</b> · No usados: <b>${un}</b></div>
+      </div>
+      <div class="status-badge ${sCls}">${data.overall}</div>
+    </div>
+
+    <div class="sec-title">Balance nutricional</div>
+    <div class="nut-grid">${chips}</div>
+
+    <div class="sec-title">Ingredientes seleccionados (usados primero)</div>
+    <div class="tbl-wrap">
+      <table class="red-tbl">
+        <thead>
+          <tr><th colspan="7" class="th-titulo">Fórmula alimenticia: ${data.phase_label||''}</th></tr>
+          <tr class="hdr-row">
+            <th>Nº</th><th>Alimento</th><th>Cat.</th>
+            <th>Mezcla %</th><th>kg/100kg</th>
+            <th>S/./kg</th><th>Costo</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+          <tr class="tot-row">
+            <td colspan="3"><b>Total</b></td>
+            <td><b>100,000</b></td><td><b>100,000</b></td>
+            <td>—</td><td><b>S/.${cost.toFixed(3)}</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    ${alertsHtml}
+  `;
+}
+
+function renderTechnical(data) {
+  const bal    = data.nutrient_balance||{};
+  const recipe = data.recipe||[];
+  const cost   = data.cost_100kg;
+
+  const allNuts = NUT_IDS;
+  const nutHeads = allNuts.map(n=>`<th>${NUT_LBL[n]}</th>`).join('');
+
+  const recipeRows = recipe.map((r,i)=>{
+    const nutCells = allNuts.map(nid=>{
+      const v = r.nutrients?.[nid]||0;
+      return `<td>${nid==='em_kcal'?v.toFixed(1):v.toFixed(3)}</td>`;
+    }).join('');
+
+    return `<tr class="data-row ${r.row_class||''}">
+      <td class="num-col">${i+1}</td>
+      <td>${r.name}</td><td>${r.category}</td>
+      <td class="pct-col">${r.inclusion_pct.toFixed(3)}</td>
+      <td class="kg-col">${r.kg_por_100kg.toFixed(3)}</td>
+      <td>S/.${r.price_kg.toFixed(2)}</td>
+      <td>S/.${r.cost_contrib.toFixed(3)}</td>
+      ${nutCells}
+    </tr>`;
+  }).join('');
+
+  const totNutCells = allNuts.map(nid=>{
+    const b = bal[nid]; if(!b) return '<td>—</td>';
+    const v = b.value;
+    return `<td>${nid==='em_kcal'?v.toFixed(1):v.toFixed(3)}</td>`;
+  }).join('');
+
+  const reqCells = allNuts.map(nid=>{
+    const b = bal[nid] || {};
+    const rmin = b.req_min;
+    const rmax = b.req_max;
+
+    let txt = '';
+    if (rmin != null && rmax != null) txt = `${rmin}–${rmax}`;
+    else if (rmin != null) txt = `≥${rmin}`;
+    else if (rmax != null) txt = `≤${rmax}`;
+
+    return `<td>${txt}</td>`;
+  }).join('');
+
+  const difCells = allNuts.map(nid=>{
+    const b = bal[nid];
+    if (!b) return '<td>—</td>';
+
+    if (b.req_min != null && b.diff_min != null) {
+      const d = b.diff_min;
+      const cls = d < -0.0001 ? 'dif-neg' : 'dif-pos';
+      return `<td class="${cls}">${nid==='em_kcal'?d.toFixed(1):d.toFixed(3)}</td>`;
+    }
+    if (b.req_max != null && b.value != null) {
+      const d = b.req_max - b.value;
+      const cls = d < -0.0001 ? 'dif-neg' : 'dif-pos';
+      return `<td class="${cls}">${nid==='em_kcal'?d.toFixed(1):d.toFixed(3)}</td>`;
+    }
+    return '<td>—</td>';
+  }).join('');
+
+  const legendCells = allNuts.map(nid=>{
+    const b=bal[nid];
+    if(!b) return '<td></td>';
+    if(b.req_min!=null) return '<td style="color:var(--secondary);font-size:.62rem;font-weight:900">Balance</td>';
+    return '<td style="color:var(--mild);font-size:.62rem;font-weight:900">Margen</td>';
+  }).join('');
+
+  document.getElementById('techContent').innerHTML = `
+    <div class="tbl-wrap">
+      <table class="red-tbl">
+        <thead>
+          <tr><th colspan="${7+allNuts.length}" class="th-titulo">
+            Fórmula alimenticia: ${data.phase_label||''} &nbsp;·&nbsp; Costo: S/.${cost.toFixed(2)} / 100 kg
+          </th></tr>
+          <tr class="hdr-row">
+            <th>Nº</th>
+            <th>Alimentos</th><th>Cat.</th>
+            <th>Mezcla %</th><th>kg/100kg</th>
+            <th>S/./kg</th><th>Costo S/.</th>
+            ${nutHeads}
+          </tr>
+        </thead>
+        <tbody>
+          ${recipeRows}
+          <tr class="tot-row">
+            <td colspan="3"><b>Total</b></td>
+            <td><b>100,000</b></td><td><b>100,000</b></td>
+            <td>—</td><td><b>S/.${cost.toFixed(3)}</b></td>
+            ${totNutCells}
+          </tr>
+          <tr class="req-row">
+            <td colspan="7"><b>Requerimiento</b></td>${reqCells}
+          </tr>
+          <tr class="dif-row">
+            <td colspan="7"><b>Diferencia</b></td>${difCells}
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="7"></td>
+            ${legendCells}
+          </tr>
+        </tfoot>
+      </table>
+    </div>`;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&tab==='prod')||(i===1&&tab==='tech')));
+  document.getElementById('tab-prod').classList.toggle('active',tab==='prod');
+  document.getElementById('tab-tech').classList.toggle('active',tab==='tech');
+}
+
+async function exportCSV() {
+  if(!lastResult) return;
+  const res  = await fetch('/api/export/csv',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({result:lastResult})
+  });
+  const blob = await res.blob();
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download='receta_aviformula.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>
